@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Chúc Mừng Sinh Nhật 3D ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container" aria-label="Cảnh sinh nhật 3D tương tác"></div>
+
+  <!-- Minimal top bar -->
+  <header class="top-bar">
+    <div class="top-left">
+      <div id="progress-dots" class="progress-dots" aria-label="Tiến trình câu chuyện"></div>
+      <div id="love-counter" class="love-counter hidden" aria-label="Số ngày bên nhau"></div>
+    </div>
+    <div class="top-actions">
+      <button id="music-mode-btn" class="icon-btn" type="button" title="Chuyển chế độ nhạc" aria-label="Chuyển giữa Hộp nhạc và MP3">🎹</button>
+      <button id="mute-btn" class="icon-btn" type="button" title="Tắt âm thanh" aria-label="Bật tắt âm thanh">🔊</button>
+      <button id="customize-btn" class="icon-btn" type="button" title="Tùy chỉnh tên, ảnh & lời chúc" aria-label="Tùy chỉnh thiệp">✏️</button>
+    </div>
+  </header>
+
+  <!-- Hero title (celebration & memories) -->
+  <div class="hero-overlay">
+    <h1 id="hero-title" class="hero-title"></h1>
+    <p id="hero-subtitle" class="hero-subtitle"></p>
+  </div>
+
+  <!-- Floating lantern quote banner -->
+  <div id="lantern-quote-banner" class="lantern-quote-banner" role="status" aria-live="polite"></div>
+
+  <!-- Bottom chapter controls -->
+  <footer class="bottom-bar">
+    <div class="cta-group">
+      <button id="cta-btn" class="cta-btn" type="button">✨ Bật Đèn</button>
+      <button id="mic-btn" class="secondary-btn hidden" type="button">🎤 Thổi bằng Mic</button>
+      <button id="release-lantern-btn" class="secondary-btn amber hidden" type="button">✨ Thả Đèn Ước Nguyện</button>
+      <button id="firework-btn" class="secondary-btn hidden" type="button">🎆 Pháo Hoa</button>
+      <button id="relight-btn" class="secondary-btn hidden" type="button">🕯️ Thắp Lại</button>
+    </div>
+    <p id="interaction-hint" class="interaction-hint"></p>
+  </footer>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- 3D Flip Polaroid Memory Inspector Modal -->
+  <div id="polaroid-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Xem ảnh kỷ niệm Polaroid">
+    <div class="polaroid-modal-wrap">
+      <div class="polaroid-flip-scene">
+        <div id="polaroid-flip-card" class="polaroid-flip-card" title="Bấm để lật ảnh">
+          <div class="polaroid-face front">
+            <img id="pol-front-img" alt="Ảnh kỷ niệm Polaroid" />
+            <span class="flip-badge">Chạm để lật xem ghi chú ↻</span>
+          </div>
+          <div class="polaroid-face back">
+            <div class="pol-back-heart">♥</div>
+            <div id="pol-back-date" class="pol-back-date"></div>
+            <h3 id="pol-back-title" class="pol-back-title"></h3>
+            <p id="pol-back-note" class="pol-back-note"></p>
+            <span class="flip-badge dark">Chạm để quay lại mặt trước ↺</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions wrap">
+        <button id="pol-prev-btn" class="secondary-btn" type="button">‹ Trước</button>
+        <button id="pol-flip-btn" class="cta-btn compact" type="button">↻ Lật thẻ</button>
+        <button id="pol-next-btn" class="secondary-btn" type="button">Sau ›</button>
+        <button id="pol-close-btn" class="secondary-btn ghost" type="button">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wish Lantern Popover Modal -->
+  <div id="wish-lantern-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="wish-lantern-title">
+    <div class="glass-card wish-lantern-card">
+      <div class="lantern-icon">🏮</div>
+      <h2 id="wish-lantern-title" class="custom-heading">Thả một điều ước lên bầu trời</h2>
+      <p class="custom-desc">Ghi điều em mong nhất trong tuổi mới rồi thả đèn lồng bay lên cùng những ngôi sao.</p>
+      <input
+        id="wish-lantern-input"
+        class="wish-input"
+        type="text"
+        maxlength="48"
+        placeholder="Ví dụ: Luôn bình an và mãi bên nhau..."
+      />
+      <div class="modal-actions wrap">
+        <button id="wish-lantern-send-btn" class="cta-btn compact" type="button">✨ Thả Đèn Lồng</button>
+        <button id="wish-lantern-cancel-btn" class="secondary-btn ghost" type="button">Hủy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wax-Seal Red Envelope Ritual Modal -->
+  <div id="envelope-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Phong bì thư đóng dấu sáp đỏ">
+    <div class="envelope-stage">
+      <p id="envelope-to" class="envelope-to">Gửi Em Yêu ♥</p>
+      <div id="envelope-wrap" class="envelope-wrap">
+        <div class="envelope-back"></div>
+        <div class="envelope-letter-peek">
+          <span>Lời chúc dành riêng cho em…</span>
+        </div>
+        <div class="envelope-front-left"></div>
+        <div class="envelope-front-right"></div>
+        <div class="envelope-front-bottom"></div>
+        <div class="envelope-flap"></div>
+        <button id="wax-seal-btn" class="wax-seal-btn" type="button" aria-label="Chạm dấu sáp để mở thư">
+          <span>♥</span>
+        </button>
+      </div>
+      <p class="envelope-caption">Chạm vào dấu sáp đỏ để mở lá thư</p>
+      <button id="envelope-close-btn" class="secondary-btn ghost" type="button">Đóng lại</button>
+    </div>
+  </div>
+
+  <!-- Glassmorphic Birthday Letter Modal -->
+  <div id="letter-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="letter-recipient">
+    <div class="glass-card letter-card">
+      <div class="letter-ornament">✦ ♥ ✦</div>
+      <h2 id="letter-recipient" class="letter-heading">Gửi Em Yêu,</h2>
+      <button id="voice-play-btn" class="voice-pill hidden" type="button">🎙️ Nghe lời nhắn giọng nói</button>
+      <div id="letter-lines" class="letter-lines"></div>
+      <p id="letter-sender" class="letter-sender">— Người thương của em</p>
+      <div class="modal-actions">
+        <button id="letter-close-btn" class="cta-btn compact" type="button">Xem lại cảnh 3D</button>
+        <button id="replay-btn" class="secondary-btn" type="button">↺ Chơi lại</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabbed Customize Modal -->
+  <div id="custom-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="custom-title">
+    <div class="glass-card custom-card">
+      <h2 id="custom-title" class="custom-heading">Tùy chỉnh thiệp 3D</h2>
+      <p class="custom-desc">Tùy chỉnh tên, ngày kỷ niệm, 6 tấm ảnh Polaroid, ghi âm giọng nói và lời nhắn đèn lồng.</p>
+
+      <div class="custom-tabs" role="tablist">
+        <button class="tab-btn active" type="button" data-tab="general">Chung</button>
+        <button class="tab-btn" type="button" data-tab="photos">Ảnh Polaroid</button>
+        <button class="tab-btn" type="button" data-tab="lanterns">Đèn Lồng</button>
+      </div>
+
+      <!-- Tab: General -->
+      <div class="tab-panel active" data-panel="general">
+        <div class="two-col">
+          <label class="field">
+            <span>Tên người nhận</span>
+            <input id="input-name" type="text" maxlength="24" placeholder="Ví dụ: Linh, Minh Anh..." />
+          </label>
+          <label class="field">
+            <span>Người gửi</span>
+            <input id="input-sender" type="text" maxlength="32" placeholder="Người thương của em" />
+          </label>
+        </div>
+
+        <div class="two-col">
+          <label class="field">
+            <span>Chữ trên dải cờ 3D</span>
+            <input id="input-banner" type="text" maxlength="20" placeholder="HAPPY BIRTHDAY" />
+          </label>
+          <label class="field">
+            <span>Ngày kỷ niệm (đếm ngày yêu)</span>
+            <input id="input-anniversary" type="date" />
+          </label>
+        </div>
+
+        <label class="checkbox-field">
+          <input id="input-show-counter" type="checkbox" checked />
+          <span>Hiện bộ đếm “Đã bên nhau X ngày” ở góc trên</span>
+        </label>
+
+        <label class="field">
+          <span>Lời chúc trong lá thư (mỗi dòng một câu)</span>
+          <textarea id="input-wishes" rows="4"></textarea>
+        </label>
+
+        <div class="field">
+          <span>Ghi âm giọng nói đính kèm trong thư (tùy chọn)</span>
+          <div class="voice-upload-row">
+            <label class="mini-btn upload-label">
+              Chọn file âm thanh
+              <input id="input-voice-file" type="file" accept="audio/*" hidden />
+            </label>
+            <span id="voice-file-status" class="voice-status">Chưa chọn file ghi âm</span>
+            <button id="voice-clear-btn" class="mini-btn ghost" type="button">Xóa</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Photos -->
+      <div class="tab-panel" data-panel="photos">
+        <p class="tab-note">Ảnh tải lên được tự động nén gọn để chạy mượt trong 3D. Bấm “Mặc định” để quay về tranh minh hoạ màu nước.</p>
+        <div id="photo-editor-list" class="photo-editor-list"></div>
+      </div>
+
+      <!-- Tab: Lanterns -->
+      <div class="tab-panel" data-panel="lanterns">
+        <label class="field">
+          <span>Các câu “Điều anh thương ở em” trên đèn lồng (mỗi dòng một câu)</span>
+          <textarea id="input-lantern-msgs" rows="10"></textarea>
+        </label>
+      </div>
+
+      <div class="modal-actions wrap">
+        <button id="custom-save-btn" class="cta-btn compact" type="button">Lưu thay đổi</button>
+        <button id="custom-copy-btn" class="secondary-btn" type="button">🔗 Copy link</button>
+        <button id="custom-cancel-btn" class="secondary-btn ghost" type="button">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

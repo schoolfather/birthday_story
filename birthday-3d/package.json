@@ -1,0 +1,31 @@
+{
+  "name": "birthday-3d-story",
+  "version": "1.0.0",
+  "description": "Interactive 3D birthday & love story experience built with Three.js, Web Audio API, sky lanterns, Polaroid gallery, and wax-sealed letter.",
+  "main": "js/main.js",
+  "type": "module",
+  "scripts": {
+    "start": "npx serve . -l 8081"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hoangmanhtruong-uet-dev/birthday-3d-story.git"
+  },
+  "keywords": [
+    "birthday",
+    "threejs",
+    "webgl",
+    "3d",
+    "interactive",
+    "love-story",
+    "sky-lanterns",
+    "polaroid",
+    "web-audio",
+    "greeting-card"
+  ],
+  "author": "Hoang Manh Truong",
+  "license": "MIT",
+  "dependencies": {
+    "three": "^0.187.0"
+  }
+}

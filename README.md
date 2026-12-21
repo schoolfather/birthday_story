@@ -63,7 +63,7 @@ No bundler or build step is required — `birthday-3d/` loads Three.js directly 
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/hoangmanhtruong-uet-dev/birthday-3d-story.git
+git clone https://github.com/hoangmanhtruong-dev/birthday-3d-story.git
 cd birthday-3d-story
 ```
 
@@ -169,7 +169,7 @@ Contributions, ideas, translations (e.g., English / multilingual UI toggle), new
 
 ## 🙏 Credits & License
 
-- **3D Experience (`birthday-3d/`)**: Created by [Hoang Manh Truong](https://github.com/hoangmanhtruong-uet-dev) and released under the [MIT License](./LICENSE).
+- **3D Experience (`birthday-3d/`)**: Created by [Hoang Manh Truong](https://github.com/hoangmanhtruong-dev) and released under the [MIT License](./LICENSE).
 - **Classic 2D Version (`birthday/`)**: Originally created by [Ayush Sharma](https://github.com/ayusharma/birthday) under the `WTFPL` license — kept here as inspiration and reference.
 - Built with [Three.js](https://threejs.org/) and the browser's native Web Audio API.
 
